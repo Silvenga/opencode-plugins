@@ -4,7 +4,6 @@ set -euo pipefail
 SCRIPT_DIR="$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")"
 ROOT="$(dirname "$SCRIPT_DIR")"
 DIST="$ROOT/dist"
-CACHE="$ROOT/node_modules/.opencode-cache"
 CONFIG_DIR="$SCRIPT_DIR/config"
 STATE="$CONFIG_DIR/.state"
 
@@ -15,18 +14,33 @@ if [ -f "$ROOT/.env" ]; then
   set +a
 fi
 
-OPENCODE_VERSION="${OPENCODE_VERSION:-2.0.22}"
+OPENCODE_VERSION="${OPENCODE_VERSION:-2.4.3}"
+CACHE="$ROOT/node_modules/.opencode-cache/$OPENCODE_VERSION"
 OPENCODE_URL="https://opencode.ai/files/bin/$OPENCODE_VERSION/opencode-linux-x64.tar.gz"
 
-if [ ! -f "$CACHE/opencode" ]; then
+matches_version() {
+  local reported
+  [ -x "$1" ] && reported="$(NO_COLOR=1 "$1" --version)" || return 1
+  reported="${reported#opencode }"
+  [ "${reported#v}" = "$OPENCODE_VERSION" ]
+}
+
+if ! matches_version "$CACHE/opencode"; then
   mkdir -p "$CACHE"
   echo "Downloading opencode v$OPENCODE_VERSION..."
-  curl -fsSL "$OPENCODE_URL" -o "$CACHE/opencode.tar.gz"
-  tar -xzf "$CACHE/opencode.tar.gz" -C "$CACHE"
-  rm -f "$CACHE/opencode.tar.gz"
+  (
+    staging="$(mktemp -d "$CACHE/.download.XXXXXXXX")"
+    trap 'rm -rf -- "$staging"' EXIT
+    curl -fsSL "$OPENCODE_URL" | tar -xz -C "$staging" opencode
+    if ! matches_version "$staging/opencode"; then
+      echo "Downloaded opencode does not report version $OPENCODE_VERSION" >&2
+      exit 1
+    fi
+    mv -f -- "$staging/opencode" "$CACHE/opencode"
+  )
 fi
 
-"$CACHE/opencode" --version
+echo "opencode v$OPENCODE_VERSION"
 
 rm -rf "$DIST"
 for pkg in "$ROOT"/packages/*/; do
