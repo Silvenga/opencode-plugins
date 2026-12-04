@@ -30,6 +30,7 @@
     "@slvnco-opencode/config-resolver": "workspace:*",
     "@slvnco-opencode/mcp-servers": "workspace:*",
     "@slvnco-opencode/model-providers": "workspace:*",
+    "@slvnco-opencode/session-patch": "workspace:*",
     "@types/node": "^26.6.11",
     "commander": "^15.1.0",
     "esbuild": "^0.28.2",

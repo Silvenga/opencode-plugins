@@ -47,4 +47,12 @@ With string `instructions`, OpenCode supplies the wording for entering and leavi
 
 ## Failure Handling
 
-Plugin failure must not block OpenCode. Failure reporting follows the [model-providers status and notification contract](./model-providers-spec.md#status-and-notification).
+Plugin failure must not block OpenCode. The `status` RPC accepts `{}` and returns these fields:
+
+| Field | Value |
+|---|---|
+| `state` | `ready` after configuration is applied, or `failed` if configuration lookup, validation, or application fails. |
+| `resolver` | `available` after a compatible response, `unavailable` on `rpc.unavailable`, or `unknown` on any other resolver failure. |
+| `error` | Present only when `state` is `failed`. Contains `stage` (`resolver`, `central`, `local`, or `application`) and a `message` describing the failure without exposing secrets or raw configuration values. |
+
+On startup, the TUI calls `status` and shows an error toast only for `failed`. An unreachable status RPC produces no toast.

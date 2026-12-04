@@ -85,6 +85,10 @@ cat > "$STATE/opencode.jsonc" <<JSON
       "options": {}
     },
     {
+      "package": "file://$DIST/session-patch",
+      "options": {}
+    },
+    {
       "package": "file://$DIST/context-trim",
       "options": {}
     }

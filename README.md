@@ -60,6 +60,18 @@ Configures MCP servers.
 }
 ```
 
+### @slvnco-opencode/session-patch
+
+Applies regex replacements to outgoing system and message text.
+
+```jsonc
+{
+  "plugins": [
+    "@slvnco-opencode/session-patch"
+  ]
+}
+```
+
 ### @slvnco-opencode/context-trim
 
 Agent tools to allow the agent to trim its own context.

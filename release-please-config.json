@@ -6,6 +6,11 @@
   "extra-files": [
     {
       "type": "json",
+      "path": "packages/session-patch/package.json",
+      "jsonpath": "$.version"
+    },
+    {
+      "type": "json",
       "path": "packages/agents/package.json",
       "jsonpath": "$.version"
     },

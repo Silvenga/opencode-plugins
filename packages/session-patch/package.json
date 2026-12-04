@@ -1,0 +1,39 @@
+{
+  "name": "@slvnco-opencode/session-patch",
+  "version": "0.3.1",
+  "license": "MIT",
+  "author": "Mark Lopez <m@silvenga.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Silvenga/opencode-plugins.git",
+    "directory": "packages/session-patch"
+  },
+  "files": [
+    "src",
+    "!src/**/*.test.ts"
+  ],
+  "type": "module",
+  "main": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./rpc": "./src/rpc/contract.ts",
+    "./schema": "./src/schema.ts",
+    "./tui": "./src/tui.ts"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@opencode/plugin": "^2.4.3",
+    "@slvnco-opencode/config-resolver": "workspace:*",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
