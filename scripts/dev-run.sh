@@ -73,6 +73,10 @@ cat > "$STATE/opencode.jsonc" <<JSON
       }
     },
     {
+      "package": "file://$DIST/agents",
+      "options": {}
+    },
+    {
       "package": "file://$DIST/model-providers",
       "options": {}
     },

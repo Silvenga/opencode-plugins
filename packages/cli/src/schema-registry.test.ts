@@ -2,6 +2,18 @@ import { describe, expect, test } from "vitest";
 import { entries, findSchema } from "./schema-registry.js";
 
 describe("registry", () => {
+  test("When an agents document defines switching instructions then its schema should accept the configuration", () => {
+    const config = {
+      agents: {
+        reviewer: { instructions: { selected: "Review changes.", unselected: "End review." } },
+      },
+    };
+
+    const result = findSchema("agents")?.safeParse(config);
+
+    expect(result?.success).toBe(true);
+  });
+
   test("When MCP servers are registered then lookup should validate their configuration", () => {
     expect(
       findSchema("mcp-servers")?.safeParse({

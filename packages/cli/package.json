@@ -26,6 +26,7 @@
     "test": "vitest run"
   },
   "devDependencies": {
+    "@slvnco-opencode/agents": "workspace:*",
     "@slvnco-opencode/config-resolver": "workspace:*",
     "@slvnco-opencode/mcp-servers": "workspace:*",
     "@slvnco-opencode/model-providers": "workspace:*",

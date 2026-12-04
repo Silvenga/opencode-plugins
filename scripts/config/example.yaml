@@ -20,3 +20,13 @@ config:
           limit:
             context: 1000000
             output: 64000
+---
+name: agents
+config:
+  agents:
+    demo-reviewer:
+      name: Demo Reviewer
+      mode: primary
+      instructions:
+        selected: Review the current changes and report findings with file references.
+        unselected: Stop following the Demo Reviewer instructions.

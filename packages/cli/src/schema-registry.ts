@@ -1,3 +1,4 @@
+import { schema as agents } from "@slvnco-opencode/agents/schema";
 import { schema as mcpServers } from "@slvnco-opencode/mcp-servers/schema";
 import { schema as modelProviders } from "@slvnco-opencode/model-providers/schema";
 import type { z } from "zod";
@@ -7,7 +8,7 @@ export interface RegistryEntry {
   readonly schema: z.ZodType;
 }
 
-const registry: ReadonlyArray<RegistryEntry> = [modelProviders, mcpServers];
+const registry: ReadonlyArray<RegistryEntry> = [modelProviders, mcpServers, agents];
 
 export function entries(): ReadonlyArray<RegistryEntry> {
   return registry;

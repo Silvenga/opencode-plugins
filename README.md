@@ -24,6 +24,18 @@ Provides centralized configuration resolution for other slvnco-opencode plugins.
 }
 ```
 
+### @slvnco-opencode/agents
+
+Configures agents.
+
+```jsonc
+{
+  "plugins": [
+    "@slvnco-opencode/agents"
+  ]
+}
+```
+
 ### @slvnco-opencode/model-providers
 
 Configures providers/models and registers integrations to support OpenCode managed auth.

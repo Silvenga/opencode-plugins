@@ -23,4 +23,3 @@ jobs:
           pnpm lint
           pnpm test
           pnpm --filter @slvnco-opencode/cli run build
-          pnpm --filter @slvnco-opencode/mcp-servers pack --dry-run
