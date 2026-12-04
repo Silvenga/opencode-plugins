@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.4.0](https://github.com/Silvenga/opencode-plugins/compare/v0.3.1...v0.4.0) (2026-12-04)
+
+
+### Features
+
+* added agents plugin ([3e3c1a8](https://github.com/Silvenga/opencode-plugins/commit/3e3c1a845404ad753c6aba6f17450abdf0af3296))
+* added session-patch plugin ([e8cab01](https://github.com/Silvenga/opencode-plugins/commit/e8cab019a94fd050b9c3531dee491c4fca040cb2))
+
 ## [0.3.1](https://github.com/Silvenga/opencode-plugins/compare/v0.3.0...v0.3.1) (2026-10-10)
 
 
